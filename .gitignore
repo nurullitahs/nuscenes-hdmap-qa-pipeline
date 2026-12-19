@@ -1,0 +1,17 @@
+# Raw data and generated Parquet outputs
+data/
+output_parquet/
+*.json
+*.parquet
+*.zip
+
+# Python cache & virtual environments
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# macOS & IDE files
+.DS_Store
+.vscode/
+.idea/
