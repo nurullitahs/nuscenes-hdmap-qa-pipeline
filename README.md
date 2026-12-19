@@ -77,7 +77,7 @@ nuscenes-hdmap-qa-pipeline/
 ## 📈 QA Dashboard (Looker Studio)
 An interactive dashboard connected directly to BigQuery Gold tables (`gold_city_qa_summary` and `qa_defect_report`) visualizes total map features, overall polygon pass rate, and city-level defect isolation.
 
-![nuScenes HD Map QA Dashboard](docs/dashboard_preview.png)
+![nuScenes HD Map QA Dashboard](/dashboard_preview.png)
 
 ### City-Level Polygon QA Summary
 | City | Total Features | Total Polygons | Avg Nodes / Poly | Degenerate Polygons | Pass Rate (%) |
