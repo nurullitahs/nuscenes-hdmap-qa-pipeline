@@ -5,7 +5,7 @@
 --              road-surface feature summary and QA defect report.
 -- =========================================================================
 
-CREATE OR REPLACE TABLE `nuscenes_hdmap.gold_city_qa_summary`
+CREATE OR REPLACE TABLE `nuscenes-hdmap-qa.nuscenes_hdmap.gold_city_qa_summary`
 CLUSTER BY city AS
 WITH feature_counts AS (
   SELECT
@@ -18,7 +18,7 @@ WITH feature_counts AS (
     COUNTIF(layer = 'road_segment') AS road_segments,
     COUNTIF(layer = 'walkway') AS walkways,
     COUNTIF(layer = 'carpark_area') AS carpark_areas
-  FROM `nuscenes_hdmap.silver_features`
+  FROM `nuscenes-hdmap-qa.nuscenes_hdmap.silver_features`
   GROUP BY city
 ),
 geometry_counts AS (
@@ -27,7 +27,7 @@ geometry_counts AS (
     COUNT(DISTINCT p.polygon_token) AS total_polygons,
     ROUND(AVG(p.exterior_node_count), 2) AS avg_nodes_per_polygon,
     COUNTIF(p.hole_count > 0) AS polygons_with_holes
-  FROM `nuscenes_hdmap.silver_polygons` p
+  FROM `nuscenes-hdmap-qa.nuscenes_hdmap.silver_polygons` p
   GROUP BY p.city
 ),
 defect_counts AS (
@@ -38,7 +38,7 @@ defect_counts AS (
     COUNTIF(check_name = 'degenerate_line') AS degenerate_lines,
     COUNTIF(check_name LIKE 'orphaned_%') AS orphaned_node_refs,
     COUNTIF(check_name LIKE 'missing_%') AS missing_geometry_refs
-  FROM `nuscenes_hdmap.qa_defect_report`
+  FROM `nuscenes-hdmap-qa.nuscenes_hdmap.qa_defect_report`
   GROUP BY city
 )
 SELECT
@@ -65,5 +65,4 @@ SELECT
   ) AS polygon_pass_rate_pct
 FROM feature_counts f
 LEFT JOIN geometry_counts g ON f.city = g.city
-LEFT JOIN defect_counts d ON f.city = d.city
-ORDER BY f.city;
+LEFT JOIN defect_counts d ON f.city = d.city;
